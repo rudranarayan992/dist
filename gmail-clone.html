@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gmail Clone - Complete Interface</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f9fafb;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Header Styles */
+        .header {
+            height: 64px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            background-color: white;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .menu-btn {
+            padding: 8px;
+            border: none;
+            background: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .menu-btn:hover {
+            background-color: #f3f4f6;
+        }
+
+        .gmail-logo {
+            height: 32px;
+            width: 32px;
+        }
+
+        .gmail-text {
+            font-size: 22px;
+            font-weight: 600;
+            color: #374151;
+            margin-left: 4px;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 768px;
+            width: 100%;
+            margin: 0 24px;
+        }
+
+        .search-input {
+            width: 100%;
+            background-color: #f3f4f6;
+            border-radius: 9999px;
+            padding: 8px 44px;
+            border: 1px solid transparent;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        .search-input:focus {
+            background-color: white;
+            border-color: #e5e7eb;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .header-btn {
+            padding: 8px;
+            border: none;
+            background: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            color: #6b7280;
+        }
+
+        .header-btn:hover {
+            background-color: #f3f4f6;
+        }
+
+        .profile-btn {
+            height: 32px;
+            width: 32px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+            margin-left: 8px;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: absolute;
+            right: 0;
+            top: 48px;
+            width: 320px;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            background-color: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            z-index: 50;
+            display: none;
+        }
+
+        .profile-dropdown.show {
+            display: block;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .profile-avatar {
+            height: 48px;
+            width: 48px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+
+        .profile-name {
+            font-weight: 500;
+        }
+
+        .profile-email {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .manage-account-btn {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            padding: 8px 12px;
+            background: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .manage-account-btn:hover {
+            background-color: #f9fafb;
+        }
+
+        .dropdown-item {
+            width: 100%;
+            text-align: left;
+            border-radius: 12px;
+            padding: 8px 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f9fafb;
+        }
+
+        .storage-info {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .storage-text {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .storage-bar {
+            width: 100%;
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            height: 8px;
+            margin-bottom: 12px;
+        }
+
+        .storage-fill {
+            background-color: #2563eb;
+            height: 8px;
+            border-radius: 9999px;
+            width: 22%;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .footer-link {
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .footer-link:hover {
+            color: #374151;
+        }
+
+        /* Main Layout */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            height: calc(100vh - 64px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 256px;
+            border-right: 1px solid #e5e7eb;
+            padding: 12px;
+            background-color: white;
+            overflow-y: auto;
+        }
+
+        .compose-btn {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            margin-bottom: 12px;
+        }
+
+        .compose-btn:hover {
+            background-color: #1d4ed8;
+        }
+
+        .sidebar-nav {
+            margin-top: 12px;
+            padding-right: 4px;
+        }
+
+        .nav-item {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 16px;
+            padding: 8px 12px;
+            text-align: left;
+            transition: background-color 0.2s;
+            font-size: 14px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            margin-bottom: 4px;
+        }
+
+        .nav-item:hover {
+            background-color: #f3f4f6;
+        }
+
+        .nav-item.active {
+            background-color: #dbeafe;
+            color: #2563eb;
+            font-weight: 500;
+        }
+
+        .nav-item-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .nav-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        .nav-count {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* Email List */
+        .email-container {
+            flex: 1;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .toolbar-left {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .select-all {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            border-radius: 12px;
+            padding: 4px 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .select-all:hover {
+            background-color: #f3f4f6;
+        }
+
+        .toolbar-btn {
+            padding: 8px;
+            border: none;
+            background: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .toolbar-btn:hover {
+            background-color: #f3f4f6;
+        }
+
+        .toolbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .pagination-btn {
+            padding: 4px;
+            border: none;
+            background: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .pagination-btn:hover {
+            background-color: #f3f4f6;
+        }
+
+        /* Tabs */
+        .tabs {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            padding: 0 16px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .tab {
+            position: relative;
+            padding: 12px 0;
+            font-size: 14px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #374151;
+        }
+
+        .tab.active {
+            font-weight: 600;
+            color: #2563eb;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background-color: #2563eb;
+        }
+
+        .tab-badge {
+            font-size: 12px;
+            padding: 2px 8px;
+            border-radius: 9999px;
+            background-color: #f3f4f6;
+            color: #6b7280;
+            margin-left: 8px;
+        }
+
+        /* Email List */
+        .email-list {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .email-item {
+            display: grid;
+            grid-template-columns: 28px 28px 1fr auto;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border-bottom: 1px solid #f3f4f6;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .email-item:hover {
+            background-color: #f9fafb;
+        }
+
+        .email-item.selected {
+            background-color: #dbeafe;
+        }
+
+        .email-checkbox {
+            height: 16px;
+            width: 16px;
+        }
+
+        .star-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            border-radius: 4px;
+            padding: 2px;
+        }
+
+        .star-btn:hover {
+            background-color: #e5e7eb;
+        }
+
+        .star-icon {
+            width: 16px;
+            height: 16px;
+            color: #9ca3af;
+        }
+
+        .star-icon.starred {
+            color: #f59e0b;
+            fill: currentColor;
+        }
+
+        .email-content {
+            min-width: 0;
+        }
+
+        .email-line {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+        }
+
+        .email-sender {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .email-sender.unread {
+            font-weight: 500;
+        }
+
+        .email-subject {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            color: #6b7280;
+        }
+
+        .email-preview {
+            color: #9ca3af;
+        }
+
+        .email-time {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        /* Email View */
+        .email-view {
+            flex: 1;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            display: none;
+        }
+
+        .email-view.show {
+            display: flex;
+        }
+
+        .email-header {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .back-btn {
+            padding: 8px;
+            border: none;
+            background: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .back-btn:hover {
+            background-color: #f3f4f6;
+        }
+
+        .email-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-btn {
+            padding: 8px;
+            border: none;
+            background: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .action-btn:hover {
+            background-color: #f3f4f6;
+        }
+
+        .email-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .email-content-wrapper {
+            max-width: 1024px;
+            margin: 0 auto;
+        }
+
+        .email-title {
+            font-size: 24px;
+            font-weight: 400;
+        }
+
+        /* Profile Dropdown Styles */
+        .profile-dropdown {
+            position: absolute;
+            right: 16px;
+            top: 56px;
+            width: 320px;
+            border-radius: 16px;
+            border: 1px solid #e5e7eb;
+            background-color: white;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 16px;
+            z-index: 50;
+            display: none;
+        }
+
+        .profile-dropdown.show {
+            display: block;
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .profile-avatar {
+            height: 48px;
+            width: 48px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+
+        .profile-name {
+            font-weight: 500;
+        }
+
+        .profile-email {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .manage-account-btn {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            padding: 8px 12px;
+            background: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 12px;
+        }
+
+        .manage-account-btn:hover {
+            background-color: #f9fafb;
+        }
+
+        .dropdown-item {
+            width: 100%;
+            text-align: left;
+            border-radius: 12px;
+            padding: 8px 12px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .dropdown-item:hover {
+            background-color: #f9fafb;
+        }
+
+        .storage-info {
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .storage-text {
+            font-size: 14px;
+            color: #6b7280;
+            margin-bottom: 8px;
+        }
+
+        .storage-bar {
+            width: 100%;
+            background-color: #e5e7eb;
+            border-radius: 9999px;
+            height: 8px;
+            margin-bottom: 12px;
+        }
+
+        .storage-fill {
+            background-color: #2563eb;
+            height: 8px;
+            border-radius: 9999px;
+            width: 22%;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .footer-link {
+            background: none;
+            border: none;
+            color: #6b7280;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .footer-link:hover {
+            color: #374151;
+        }
+
+        /* Google Account Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 480px;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .modal-header {
+            padding: 24px 24px 16px;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 500;
+        }
+
+        .close-btn {
+            padding: 8px;
+            border: none;
+            background: none;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .close-btn:hover {
+            background-color: #f3f4f6;
+        }
+
+        .modal-body {
+            padding: 24px;
+        }
+
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .profile-avatar-large {
+            height: 64px;
+            width: 64px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid #e5e7eb;
+        }
+
+        .profile-details {
+            flex: 1;
+        }
+
+        .profile-title {
+            font-size: 18px;
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .profile-email-text {
+            color: #6b7280;
+            margin-bottom: 12px;
+        }
+
+        .account-options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .account-option {
+            width: 100%;
+            text-align: left;
+            border-radius: 12px;
+            padding: 12px 16px;
+            background: none;
+            border: 1px solid #e5e7eb;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .account-option:hover {
+            background-color: #f9fafb;
+        }
+
+        .option-icon {
+            width: 20px;
+            height: 20px;
+            color: #6b7280;
+        }
+
+        .option-text {
+            flex: 1;
+        }
+
+        .option-title {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .option-description {
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+            
+            .search-container {
+                margin: 0 12px;
+            }
+            
+            .profile-dropdown {
+                width: 280px;
+                right: 8px;
+            }
+            
+            .modal {
+                width: 95%;
+                margin: 16px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .sidebar {
+                position: fixed;
+                left: -256px;
+                top: 64px;
+                height: calc(100vh - 64px);
+                z-index: 40;
+                transition: left 0.3s;
+            }
+            
+            .sidebar.show {
+                left: 0;
+            }
+            
+            .main-container {
+                margin-left: 0;
+            }
+            
+            .email-item {
+                grid-template-columns: 28px 1fr auto;
+                gap: 8px;
+                padding: 8px 12px;
+            }
+            
+            .star-btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-left">
+            <button class="menu-btn" onclick="toggleSidebar()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+            <svg class="gmail-logo" viewBox="0 0 24 24" fill="none">
+                <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"/>
+            </svg>
+            <span class="gmail-text">Gmail</span>
+        </div>
+        
+        <div class="search-container">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input type="text" class="search-input" placeholder="Search mail">
+        </div>
+        
+        <div class="header-right">
+            <button class="header-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1 1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+            </button>
+            <button class="header-btn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+            </button>
+            <div style="position: relative;">
+                <button class="profile-btn" onclick="toggleProfileDropdown()">
+                    <div style="width: 100%; height: 100%; background-color: #2563eb; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; border-radius: 50%;">R</div>
+                </button>
+                
+                <!-- Profile Dropdown -->
+                <div class="profile-dropdown" id="profileDropdown">
+                    <div class="profile-info">
+                        <div class="profile-avatar">
+                            <div style="width: 100%; height: 100%; background-color: #2563eb; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 18px;">R</div>
+                        </div>
+                        <div>
+                            <div class="profile-name">Ramana Kumari</div>
+                            <div class="profile-email">ramanakumari283375683@gmail.com</div>
+                        </div>
+                    </div>
+                    
+                    <button class="manage-account-btn" onclick="showGoogleAccount()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        Manage your Google Account
+                    </button>
+                    
+                    <button class="dropdown-item">Add another account</button>
+                    <button class="dropdown-item">Sign out of all accounts</button>
+                    
+                    <div class="storage-info">
+                        <div class="storage-text">3.3 GB of 15 GB used</div>
+                        <div class="storage-bar">
+                            <div class="storage-fill"></div>
+                        </div>
+                        <div class="footer-links">
+                            <button class="footer-link">Privacy Policy</button>
+                            <button class="footer-link">Terms of Service</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <button class="compose-btn" onclick="showCompose()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                Compose
+            </button>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" onclick="showInbox()">
+                    <div class="nav-item-left">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22,6 16,12 14,10"></polyline>
+                            <path d="M22 6L12 13 2 6"></path>
+                            <path d="M2 6h20v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6z"></path>
+                        </svg>
+                        <span>Inbox</span>
+                    </div>
+                    <span class="nav-count">1,234</span>
+                </button>
+                
+                <button class="nav-item" onclick="showStarred()">
+                    <div class="nav-item-left">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                        </svg>
+                        <span>Starred</span>
+                    </div>
+                </button>
+                
+                <button class="nav-item" onclick="showSnoozed()">
+                    <div class="nav-item-left">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12,6 12,12 16,14"></polyline>
+                        </svg>
+                        <span>Snoozed</span>
+                    </div>
+                </button>
+                
+                <button class="nav-item" onclick="showImportant()">
+                    <div class="nav-item-left">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M7.5 8a4.5 4.5 0 1 1 9 0v1a6 6 0 0 1-1.5 4L9 18H7.5l-1-5H5a1 1 0 0 1-1-1V8z"></path>
+                        </svg>
+                        <span>Important</span>
+                    </div>
+                </button>
+                
+                <button class="nav-item" onclick="showSent()">
+                    <div class="nav-item-left">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22,2 15,22 11,13 2,9"></polygon>
+                        </svg>
+                        <span>Sent</span>
+                    </div>
+                </button>
+                
+                <button class="nav-item" onclick="showDrafts()">
+                    <div class="nav-item-left">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14,2 14,8 20,8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10,9 9,9 8,9"></polyline>
+                        </svg>
+                        <span>Drafts</span>
+                    </div>
+                    <span class="nav-count">12</span>
+                </button>
+                
+                <button class="nav-item" onclick="showAllMail()">
+                    <div class="nav-item-left">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <span>All Mail</span>
+                    </div>
+                </button>
+                
+                <button class="nav-item" onclick="showSpam()">
+                    <div class="nav-item-left">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                        </svg>
+                        <span>Spam</span>
+                    </div>
+                    <span class="nav-count">3</span>
+                </button>
+                
+                <button class="nav-item" onclick="showTrash()">
+                    <div class="nav-item-left">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3,6 5,6 21,6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                        <span>Trash</span>
+                    </div>
+                </button>
+            </nav>
+        </aside>
+
+        <!-- Email Container -->
+        <main class="email-container" id="emailContainer">
+            <!-- Toolbar -->
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <div class="select-all" onclick="toggleSelectAll()">
+                        <input type="checkbox" id="selectAllCheckbox">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="6,9 12,15 18,9"></polyline>
+                        </svg>
+                    </div>
+                    
+                    <button class="toolbar-btn" title="Archive">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="21,8 21,21 3,21 3,8"></polyline>
+                            <rect x="1" y="3" width="22" height="5"></rect>
+                            <line x1="10" y1="12" x2="14" y2="12"></line>
+                        </svg>
+                    </button>
+                    
+                    <button class="toolbar-btn" title="Report spam">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                        </svg>
+                    </button>
+                    
+                    <button class="toolbar-btn" title="Delete">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3,6 5,6 21,6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                    </button>
+                    
+                    <button class="toolbar-btn" title="Mark as read">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </button>
+                    
+                    <button class="toolbar-btn" title="Snooze">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12,6 12,12 16,14"></polyline>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="toolbar-right">
+                    <span>1-50 of 1,234</span>
+                    <button class="pagination-btn" title="Newer">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="15,18 9,12 15,6"></polyline>
+                        </svg>
+                    </button>
+                    <button class="pagination-btn" title="Older">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9,18 15,12 9,6"></polyline>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+                <button class="tab active">
+                    Primary
+                    <span class="tab-badge">1,234</span>
+                </button>
+                <button class="tab">
+                    Social
+                    <span class="tab-badge">12</span>
+                </button>
+                <button class="tab">
+                    Promotions
+                    <span class="tab-badge">45</span>
+                </button>
+                <button class="tab">
+                    Updates
+                    <span class="tab-badge">8</span>
+                </button>
+            </div>
+
+            <!-- Email List -->
+            <div class="email-list" id="emailList">
+                <!-- Sample emails will be populated by JavaScript -->
+            </div>
+        </main>
+
+        <!-- Email View (Hidden by default) -->
+        <div class="email-view" id="emailView">
+            <div class="email-header">
+                <button class="back-btn" onclick="closeEmailView()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="15,18 9,12 15,6"></polyline>
+                    </svg>
+                </button>
+                
+                <div class="email-actions">
+                    <button class="action-btn" title="Archive">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="21,8 21,21 3,21 3,8"></polyline>
+                            <rect x="1" y="3" width="22" height="5"></rect>
+                            <line x1="10" y1="12" x2="14" y2="12"></line>
+                        </svg>
+                    </button>
+                    
+                    <button class="action-btn" title="Report spam">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+                        </svg>
+                    </button>
+                    
+                    <button class="action-btn" title="Delete">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3,6 5,6 21,6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                    </button>
+                    
+                    <button class="action-btn" title="Mark as unread">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                    </button>
+                    
+                    <button class="action-btn" title="Snooze">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12,6 12,12 16,14"></polyline>
+                        </svg>
+                    </button>
+                    
+                    <button class="action-btn" title="Add to Tasks">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9,11 12,14 22,4"></polyline>
+                            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                        </svg>
+                    </button>
+                    
+                    <button class="action-btn" title="Move to">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14,2 14,8 20,8"></polyline>
+                        </svg>
+                    </button>
+                    
+                    <button class="action-btn" title="Labels">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                            <line x1="7" y1="7" x2="7.01" y2="7"></line>
+                        </svg>
+                    </button>
+                    
+                    <button class="action-btn" title="More">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="1"></circle>
+                            <circle cx="19" cy="12" r="1"></circle>
+                            <circle cx="5" cy="12" r="1"></circle>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="email-body">
+                <div class="email-content-wrapper">
+                    <h1 class="email-title" id="emailTitle">Email Subject</h1>
+                    <div id="emailContent">
+                        <!-- Email content will be populated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Google Account Modal -->
+    <div class="modal-overlay" id="googleAccountModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">Google Account</h2>
+                <button class="close-btn" onclick="closeGoogleAccount()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="modal-body">
+                <div class="profile-section">
+                    <div class="profile-avatar-large">
+                        <div style="width: 100%; height: 100%; background-color: #2563eb; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600; font-size: 32px; border-radius: 50%;">R</div>
+                    </div>
+                    <div class="profile-details">
+                        <h2 class="profile-title">Hi, Ramana Kumari!</h2>
+                        <p class="profile-email-text">ramanakumari283375683@gmail.com</p>
+                        <button class="manage-account-btn" onclick="showGoogleAccount()">
+                            Manage your Google Account
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="account-options">
+                    <button class="account-option">
+                        <svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                        <div class="option-text">
+                            <div class="option-title">Personal info</div>
+                            <div class="option-description">See personal info and options to manage it</div>
+                        </div>
+                    </button>
+                    
+                    <button class="account-option">
+                        <svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                            <circle cx="12" cy="16" r="1"></circle>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                        </svg>
+                        <div class="option-text">
+                            <div class="option-title">Data & privacy</div>
+                            <div class="option-description">Review your data, activity, and privacy options</div>
+                        </div>
+                    </button>
+                    
+                    <button class="account-option">
+                        <svg class="option-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <div class="option-text">
+                            <div class="option-title">Security</div>
+                            <div class="option-description">Enhance the security of your account</div>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample email data
+        const sampleEmails = [
+            {
+                id: 1,
+                sender: "GitHub",
+                subject: "Your weekly digest",
+                preview: "Here's what happened in your repositories this week...",
+                time: "2:30 PM",
+                unread: true,
+                starred: false
+            },
+            {
+                id: 2,
+                sender: "LinkedIn",
+                subject: "You have 3 new connection requests",
+                preview: "John Doe, Jane Smith, and Mike Johnson want to connect...",
+                time: "1:15 PM",
+                unread: true,
+                starred: true
+            },
+            {
+                id: 3,
+                sender: "Netflix",
+                subject: "New releases this week",
+                preview: "Check out the latest movies and TV shows added to Netflix...",
+                time: "12:45 PM",
+                unread: false,
+                starred: false
+            },
+            {
+                id: 4,
+                sender: "Amazon",
+                subject: "Your order has been shipped",
+                preview: "Your order #123-4567890-1234567 has been shipped and will arrive...",
+                time: "11:30 AM",
+                unread: false,
+                starred: true
+            },
+            {
+                id: 5,
+                sender: "Google",
+                subject: "Security alert",
+                preview: "We noticed a new sign-in to your Google Account...",
+                time: "10:15 AM",
+                unread: true,
+                starred: false
+            }
+        ];
+
+        // Populate email list
+        function populateEmailList() {
+            const emailList = document.getElementById('emailList');
+            emailList.innerHTML = '';
+
+            sampleEmails.forEach(email => {
+                const emailItem = document.createElement('div');
+                emailItem.className = 'email-item';
+                emailItem.onclick = () => openEmail(email);
+
+                emailItem.innerHTML = `
+                    <input type="checkbox" class="email-checkbox" onclick="event.stopPropagation()">
+                    <button class="star-btn" onclick="event.stopPropagation(); toggleStar(${email.id})">
+                        <svg class="star-icon ${email.starred ? 'starred' : ''}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"></polygon>
+                        </svg>
+                    </button>
+                    <div class="email-content">
+                        <div class="email-line">
+                            <span class="email-sender ${email.unread ? 'unread' : ''}">${email.sender}</span>
+                            <span class="email-subject">${email.subject}</span>
+                            <span class="email-preview"> - ${email.preview}</span>
+                        </div>
+                    </div>
+                    <div class="email-time">${email.time}</div>
+                `;
+
+                emailList.appendChild(emailItem);
+            });
+        }
+
+        // Toggle star
+        function toggleStar(emailId) {
+            const email = sampleEmails.find(e => e.id === emailId);
+            if (email) {
+                email.starred = !email.starred;
+                populateEmailList();
+            }
+        }
+
+        // Open email
+        function openEmail(email) {
+            document.getElementById('emailContainer').style.display = 'none';
+            document.getElementById('emailView').classList.add('show');
+            document.getElementById('emailTitle').textContent = email.subject;
+            document.getElementById('emailContent').innerHTML = `
+                <div style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid #e5e7eb;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">
+                        <div style="height: 40px; width: 40px; border-radius: 50%; background-color: #2563eb; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                            ${email.sender.charAt(0)}
+                        </div>
+                        <div>
+                            <div style="font-weight: 500;">${email.sender}</div>
+                            <div style="font-size: 14px; color: #6b7280;">to me</div>
+                        </div>
+                        <div style="margin-left: auto; font-size: 14px; color: #6b7280;">${email.time}</div>
+                    </div>
+                </div>
+                <div style="line-height: 1.6; color: #374151;">
+                    <p>${email.preview}</p>
+                    <p style="margin-top: 16px;">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    <p style="margin-top: 16px;">Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+                </div>
+            `;
+        }
+
+        // Close email view
+        function closeEmailView() {
+            document.getElementById('emailView').classList.remove('show');
+            document.getElementById('emailContainer').style.display = 'flex';
+        }
+
+        // Toggle profile dropdown
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        // Show Google Account modal
+        function showGoogleAccount() {
+            document.getElementById('googleAccountModal').classList.add('show');
+            toggleProfileDropdown(); // Close dropdown
+        }
+
+        // Close Google Account modal
+        function closeGoogleAccount() {
+            document.getElementById('googleAccountModal').classList.remove('show');
+        }
+
+        // Toggle sidebar (mobile)
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('show');
+        }
+
+        // Toggle select all
+        function toggleSelectAll() {
+            const checkbox = document.getElementById('selectAllCheckbox');
+            const emailCheckboxes = document.querySelectorAll('.email-checkbox');
+            
+            emailCheckboxes.forEach(cb => {
+                cb.checked = checkbox.checked;
+            });
+        }
+
+        // Navigation functions
+        function showInbox() {
+            setActiveNav('Inbox');
+        }
+
+        function showStarred() {
+            setActiveNav('Starred');
+        }
+
+        function showSnoozed() {
+            setActiveNav('Snoozed');
+        }
+
+        function showImportant() {
+            setActiveNav('Important');
+        }
+
+        function showSent() {
+            setActiveNav('Sent');
+        }
+
+        function showDrafts() {
+            setActiveNav('Drafts');
+        }
+
+        function showAllMail() {
+            setActiveNav('All Mail');
+        }
+
+        function showSpam() {
+            setActiveNav('Spam');
+        }
+
+        function showTrash() {
+            setActiveNav('Trash');
+        }
+
+        function setActiveNav(section) {
+            // Remove active class from all nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Add active class to clicked item
+            event.target.closest('.nav-item').classList.add('active');
+        }
+
+        function showCompose() {
+            alert('Compose functionality would be implemented here');
+        }
+
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(event) {
+            const profileDropdown = document.getElementById('profileDropdown');
+            const profileBtn = document.querySelector('.profile-btn');
+            
+            if (!profileBtn.contains(event.target) && !profileDropdown.contains(event.target)) {
+                profileDropdown.classList.remove('show');
+            }
+        });
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            populateEmailList();
+        });
+    </script>
+</body>
+</html>
